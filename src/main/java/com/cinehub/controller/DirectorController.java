@@ -17,7 +17,6 @@ public class DirectorController {
     @Autowired
     private DirectorService directorService;
 
-    // CRÉER un réalisateur
     @PostMapping
     public ResponseEntity<Director> createDirector(@RequestBody Director director) {
         try {
@@ -28,14 +27,12 @@ public class DirectorController {
         }
     }
 
-    // RÉCUPÉRER tous les réalisateurs
     @GetMapping
     public ResponseEntity<List<Director>> getAllDirectors() {
         List<Director> directors = directorService.getAllDirectors();
         return ResponseEntity.ok(directors);
     }
 
-    // RÉCUPÉRER un réalisateur par ID
     @GetMapping("/{id}")
     public ResponseEntity<Director> getDirectorById(@PathVariable Long id) {
         Optional<Director> director = directorService.getDirectorById(id);
@@ -43,7 +40,6 @@ public class DirectorController {
                       .orElse(ResponseEntity.notFound().build());
     }
 
-    // METTRE À JOUR un réalisateur
     @PutMapping("/{id}")
     public ResponseEntity<Director> updateDirector(@PathVariable Long id, @RequestBody Director director) {
         try {
@@ -54,7 +50,6 @@ public class DirectorController {
         }
     }
 
-    // SUPPRIMER un réalisateur
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteDirector(@PathVariable Long id) {
         try {
@@ -65,23 +60,24 @@ public class DirectorController {
         }
     }
 
-    // RECHERCHER des réalisateurs par nom
     @GetMapping("/search")
     public ResponseEntity<List<Director>> searchDirectors(@RequestParam String name) {
         List<Director> directors = directorService.searchDirectorsByName(name);
         return ResponseEntity.ok(directors);
     }
 
-    // FILTRER par nationalité
     @GetMapping("/nationality/{nationality}")
     public ResponseEntity<List<Director>> getDirectorsByNationality(@PathVariable String nationality) {
         List<Director> directors = directorService.getDirectorsByNationality(nationality);
         return ResponseEntity.ok(directors);
     }
 
+    @GetMapping("/{id}/filmography")
+    public ResponseEntity<List<Film>> getDirectorFilmography(@PathVariable Long id) {
+        List<Film> films = directorService.getDirectorFilmography(id);
+        return ResponseEntity.ok(films);
+    }
 
-
-    // STATISTIQUES
     @GetMapping("/stats/count")
     public ResponseEntity<Long> getDirectorsCount() {
         long count = directorService.countDirectors();

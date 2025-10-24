@@ -1,9 +1,9 @@
 package com.cinehub.service;
 
 import com.cinehub.entity.Director;
+import com.cinehub.entity.Film;
 import java.util.List;
 import java.util.Optional;
-import com.cinehub.entity.Film;
 
 public interface DirectorService {
     
@@ -20,6 +20,7 @@ public interface DirectorService {
     Optional<Director> getDirectorByFullName(String firstName, String lastName);
     
     // Gestion des films
+    List<Film> getDirectorFilmography(Long directorId);  // ✅ CETTE MÉTHODE ÉTAIT MANQUANTE
     boolean directorHasFilms(Long directorId);
     
     // Validation et vérifications

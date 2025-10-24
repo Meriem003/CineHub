@@ -17,7 +17,6 @@ public class CategoryController {
     @Autowired
     private CategoryService categoryService;
 
-    // CRÉER une catégorie
     @PostMapping
     public ResponseEntity<Category> createCategory(@RequestBody Category category) {
         try {
@@ -28,16 +27,19 @@ public class CategoryController {
         }
     }
 
-    // RÉCUPÉRER toutes les catégories
     @GetMapping
     public ResponseEntity<List<Category>> getAllCategories() {
         List<Category> categories = categoryService.getAllCategories();
         return ResponseEntity.ok(categories);
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<Category> getCategoryById(@PathVariable Long id) {
+        Optional<Category> category = categoryService.getCategoryById(id);
+        return category.map(ResponseEntity::ok)
+                      .orElse(ResponseEntity.notFound().build());
+    }
 
-
-    // METTRE À JOUR une catégorie
     @PutMapping("/{id}")
     public ResponseEntity<Category> updateCategory(@PathVariable Long id, @RequestBody Category category) {
         try {
@@ -48,7 +50,6 @@ public class CategoryController {
         }
     }
 
-    // SUPPRIMER une catégorie
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteCategory(@PathVariable Long id) {
         try {
@@ -59,15 +60,18 @@ public class CategoryController {
         }
     }
 
-    // RECHERCHER des catégories par nom
     @GetMapping("/search")
     public ResponseEntity<List<Category>> searchCategories(@RequestParam String name) {
         List<Category> categories = categoryService.searchCategoriesByName(name);
         return ResponseEntity.ok(categories);
     }
 
+    @GetMapping("/{id}/films")
+    public ResponseEntity<List<Film>> getFilmsByCategory(@PathVariable Long id) {
+        List<Film> films = categoryService.getFilmsByCategory(id);
+        return ResponseEntity.ok(films);
+    }
 
-    // STATISTIQUES
     @GetMapping("/stats/count")
     public ResponseEntity<Long> getCategoriesCount() {
         long count = categoryService.countCategories();

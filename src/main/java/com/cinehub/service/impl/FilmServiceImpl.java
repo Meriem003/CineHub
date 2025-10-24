@@ -29,7 +29,6 @@ public class FilmServiceImpl implements FilmService {
 
     @Override
     public Film createFilm(Film film) {
-        // Validation basique
         if (film.getDirector() == null || film.getDirector().getIdDirector() == null) {
             throw new RuntimeException("Le réalisateur est obligatoire");
         }
@@ -37,23 +36,29 @@ public class FilmServiceImpl implements FilmService {
             throw new RuntimeException("La catégorie est obligatoire");
         }
         
+        // Charger le director et category complets
+        Director director = directorRepository.findById(film.getDirector().getIdDirector())
+            .orElseThrow(() -> new RuntimeException("Réalisateur non trouvé"));
+        Category category = categoryRepository.findById(film.getCategory().getIdCategory())
+            .orElseThrow(() -> new RuntimeException("Catégorie non trouvée"));
+        
+        film.setDirector(director);
+        film.setCategory(category);
+        
         return filmRepository.save(film);
     }
 
     @Override
     public Film updateFilm(Long id, Film film) {
-        // Vérifier que le film existe
         Film existingFilm = filmRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Film non trouvé avec l'ID: " + id));
         
-        // Mettre à jour les champs
         existingFilm.setTitle(film.getTitle());
         existingFilm.setReleaseYear(film.getReleaseYear());
         existingFilm.setDuration(film.getDuration());
         existingFilm.setSynopsis(film.getSynopsis());
         existingFilm.setRating(film.getRating());
         
-        // Mettre à jour les relations si fournies
         if (film.getDirector() != null && film.getDirector().getIdDirector() != null) {
             Director director = directorRepository.findById(film.getDirector().getIdDirector())
                 .orElseThrow(() -> new RuntimeException("Réalisateur non trouvé"));
@@ -101,6 +106,20 @@ public class FilmServiceImpl implements FilmService {
         return filmRepository.findByRatingGreaterThanEqual(minRating);
     }
 
+    @Override
+    public List<Film> getFilmsByDirector(Long directorId) {
+        return filmRepository.findByDirectorId(directorId);
+    }
+
+    @Override
+    public List<Film> getFilmsByCategory(Long categoryId) {
+        return filmRepository.findByCategoryId(categoryId);
+    }
+
+    @Override
+    public List<Film> getFilmsByYearAndMinRating(int year, double minRating) {
+        return filmRepository.findByYearAndMinRating(year, minRating);
+    }
 
     @Override
     public boolean existsByTitleAndYear(String title, int releaseYear) {

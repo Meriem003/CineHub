@@ -11,6 +11,7 @@ public interface CategoryService {
     Category createCategory(Category category);
     Category updateCategory(Long id, Category category);
     void deleteCategory(Long id);
+    Optional<Category> getCategoryById(Long id);
     List<Category> getAllCategories();
     
     // Recherche
@@ -18,6 +19,7 @@ public interface CategoryService {
     Optional<Category> getCategoryByName(String name);
     
     // Gestion des films
+    List<Film> getFilmsByCategory(Long categoryId);
     boolean categoryHasFilms(Long categoryId);
     
     // Validation et vérifications

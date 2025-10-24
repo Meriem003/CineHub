@@ -1,13 +1,15 @@
 package com.cinehub.entity;
 
+import com.fasterxml.jackson.annotation.JsonIdentityInfo;
+import com.fasterxml.jackson.annotation.ObjectIdGenerators;
 import javax.persistence.*;
 import javax.validation.constraints.*;
 import java.io.Serializable;
 import java.util.Objects;
 
-
 @Entity
 @Table(name = "films")
+@JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "idFilm")
 public class Film implements Serializable {
 
     @Id
@@ -39,19 +41,18 @@ public class Film implements Serializable {
     @Column(name = "rating")
     private Double rating;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "director_id", nullable = false)
     @NotNull(message = "Le réalisateur est obligatoire")
     private Director director;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "category_id", nullable = false)
     @NotNull(message = "La catégorie est obligatoire")
     private Category category;
 
     // Constructeurs
-    public Film() {
-    }
+    public Film() {}
 
     public Film(String title, Integer releaseYear, Integer duration) {
         this.title = title;
@@ -60,71 +61,23 @@ public class Film implements Serializable {
     }
 
     // Getters et Setters
-    public Long getIdFilm() {
-        return idFilm;
-    }
+    public Long getIdFilm() { return idFilm; }
+    public void setIdFilm(Long idFilm) { this.idFilm = idFilm; }
+    public String getTitle() { return title; }
+    public void setTitle(String title) { this.title = title; }
+    public Integer getReleaseYear() { return releaseYear; }
+    public void setReleaseYear(Integer releaseYear) { this.releaseYear = releaseYear; }
+    public Integer getDuration() { return duration; }
+    public void setDuration(Integer duration) { this.duration = duration; }
+    public String getSynopsis() { return synopsis; }
+    public void setSynopsis(String synopsis) { this.synopsis = synopsis; }
+    public Double getRating() { return rating; }
+    public void setRating(Double rating) { this.rating = rating; }
+    public Director getDirector() { return director; }
+    public void setDirector(Director director) { this.director = director; }
+    public Category getCategory() { return category; }
+    public void setCategory(Category category) { this.category = category; }
 
-    public void setIdFilm(Long idFilm) {
-        this.idFilm = idFilm;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    public Integer getReleaseYear() {
-        return releaseYear;
-    }
-
-    public void setReleaseYear(Integer releaseYear) {
-        this.releaseYear = releaseYear;
-    }
-
-    public Integer getDuration() {
-        return duration;
-    }
-
-    public void setDuration(Integer duration) {
-        this.duration = duration;
-    }
-
-    public String getSynopsis() {
-        return synopsis;
-    }
-
-    public void setSynopsis(String synopsis) {
-        this.synopsis = synopsis;
-    }
-
-    public Double getRating() {
-        return rating;
-    }
-
-    public void setRating(Double rating) {
-        this.rating = rating;
-    }
-
-    public Director getDirector() {
-        return director;
-    }
-
-    public void setDirector(Director director) {
-        this.director = director;
-    }
-
-    public Category getCategory() {
-        return category;
-    }
-
-    public void setCategory(Category category) {
-        this.category = category;
-    }
-
-    // equals, hashCode et toString
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -140,12 +93,6 @@ public class Film implements Serializable {
 
     @Override
     public String toString() {
-        return "Film{" +
-                "idFilm=" + idFilm +
-                ", title='" + title + '\'' +
-                ", releaseYear=" + releaseYear +
-                ", duration=" + duration +
-                ", rating=" + rating +
-                '}';
+        return "Film{idFilm=" + idFilm + ", title='" + title + "', releaseYear=" + releaseYear + "}";
     }
 }

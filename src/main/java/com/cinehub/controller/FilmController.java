@@ -16,7 +16,6 @@ public class FilmController {
     @Autowired
     private FilmService filmService;
 
-    // CRÉER un film
     @PostMapping
     public ResponseEntity<Film> createFilm(@RequestBody Film film) {
         try {
@@ -27,14 +26,12 @@ public class FilmController {
         }
     }
 
-    // RÉCUPÉRER tous les films
     @GetMapping
     public ResponseEntity<List<Film>> getAllFilms() {
         List<Film> films = filmService.getAllFilms();
         return ResponseEntity.ok(films);
     }
 
-    // RÉCUPÉRER un film par ID
     @GetMapping("/{id}")
     public ResponseEntity<Film> getFilmById(@PathVariable Long id) {
         Optional<Film> film = filmService.getFilmById(id);
@@ -42,7 +39,6 @@ public class FilmController {
                   .orElse(ResponseEntity.notFound().build());
     }
 
-    // METTRE À JOUR un film
     @PutMapping("/{id}")
     public ResponseEntity<Film> updateFilm(@PathVariable Long id, @RequestBody Film film) {
         try {
@@ -53,7 +49,6 @@ public class FilmController {
         }
     }
 
-    // SUPPRIMER un film
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteFilm(@PathVariable Long id) {
         try {
@@ -64,30 +59,36 @@ public class FilmController {
         }
     }
 
-    // RECHERCHER des films par titre
     @GetMapping("/search")
     public ResponseEntity<List<Film>> searchFilms(@RequestParam String title) {
         List<Film> films = filmService.searchFilmsByTitle(title);
         return ResponseEntity.ok(films);
     }
 
-    // FILTRER par année
     @GetMapping("/year/{year}")
     public ResponseEntity<List<Film>> getFilmsByYear(@PathVariable int year) {
         List<Film> films = filmService.getFilmsByReleaseYear(year);
         return ResponseEntity.ok(films);
     }
 
-    // FILTRER par note minimale
     @GetMapping("/rating/{minRating}")
     public ResponseEntity<List<Film>> getFilmsByMinRating(@PathVariable double minRating) {
         List<Film> films = filmService.getFilmsByMinRating(minRating);
         return ResponseEntity.ok(films);
     }
 
+    @GetMapping("/director/{directorId}")
+    public ResponseEntity<List<Film>> getFilmsByDirector(@PathVariable Long directorId) {
+        List<Film> films = filmService.getFilmsByDirector(directorId);
+        return ResponseEntity.ok(films);
+    }
 
+    @GetMapping("/category/{categoryId}")
+    public ResponseEntity<List<Film>> getFilmsByCategory(@PathVariable Long categoryId) {
+        List<Film> films = filmService.getFilmsByCategory(categoryId);
+        return ResponseEntity.ok(films);
+    }
 
-    // STATISTIQUES
     @GetMapping("/stats/count")
     public ResponseEntity<Long> getFilmsCount() {
         long count = filmService.countFilms();

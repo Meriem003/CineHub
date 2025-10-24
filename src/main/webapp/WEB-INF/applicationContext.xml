@@ -14,24 +14,24 @@
            http://www.springframework.org/schema/data/jpa
            http://www.springframework.org/schema/data/jpa/spring-jpa.xsd">
 
-    <!-- Activation des annotations -->
-    <context:annotation-config/>
-    
-    <!-- Scan des composants -->
-    <context:component-scan base-package="com.cinehub"/>
+    <!-- Scanner SAUF les controllers -->
+    <context:component-scan base-package="com.cinehub">
+        <context:exclude-filter type="annotation" 
+            expression="org.springframework.stereotype.Controller"/>
+        <context:exclude-filter type="annotation" 
+            expression="org.springframework.web.bind.annotation.RestController"/>
+    </context:component-scan>
 
-    <!-- Configuration de la source de données -->
+    <!-- DataSource -->
     <bean id="dataSource" class="com.zaxxer.hikari.HikariDataSource" destroy-method="close">
         <property name="driverClassName" value="com.mysql.cj.jdbc.Driver"/>
         <property name="jdbcUrl" value="jdbc:mysql://localhost:3306/cinehub_db?createDatabaseIfNotExist=true&amp;useSSL=false&amp;serverTimezone=UTC"/>
         <property name="username" value="root"/>
         <property name="password" value=""/>
         <property name="maximumPoolSize" value="10"/>
-        <property name="minimumIdle" value="5"/>
-        <property name="connectionTimeout" value="30000"/>
     </bean>
 
-    <!-- Configuration de l'EntityManagerFactory -->
+    <!-- EntityManagerFactory -->
     <bean id="entityManagerFactory" 
           class="org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean">
         <property name="dataSource" ref="dataSource"/>
@@ -48,22 +48,19 @@
                 <prop key="hibernate.dialect">org.hibernate.dialect.MySQL8Dialect</prop>
                 <prop key="hibernate.hbm2ddl.auto">update</prop>
                 <prop key="hibernate.format_sql">true</prop>
-                <prop key="hibernate.use_sql_comments">true</prop>
-                <prop key="hibernate.jdbc.batch_size">20</prop>
-                <prop key="hibernate.cache.use_second_level_cache">false</prop>
             </props>
         </property>
     </bean>
 
-    <!-- Configuration du gestionnaire de transactions -->
+    <!-- TransactionManager -->
     <bean id="transactionManager" class="org.springframework.orm.jpa.JpaTransactionManager">
         <property name="entityManagerFactory" ref="entityManagerFactory"/>
     </bean>
 
-    <!-- Activation des annotations @Transactional -->
+    <!-- Transactions -->
     <tx:annotation-driven transaction-manager="transactionManager"/>
 
-    <!-- Configuration de Spring Data JPA -->
+    <!-- Spring Data JPA -->
     <jpa:repositories base-package="com.cinehub.repository"
                       entity-manager-factory-ref="entityManagerFactory"
                       transaction-manager-ref="transactionManager"/>

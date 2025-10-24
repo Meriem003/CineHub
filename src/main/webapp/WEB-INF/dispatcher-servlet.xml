@@ -11,43 +11,37 @@
            http://www.springframework.org/schema/mvc
            http://www.springframework.org/schema/mvc/spring-mvc.xsd">
 
-    <!-- Activation des annotations MVC -->
+    <!-- Activation MVC -->
     <mvc:annotation-driven>
         <mvc:message-converters>
-            <!-- Convertisseur JSON -->
             <bean class="org.springframework.http.converter.json.MappingJackson2HttpMessageConverter">
                 <property name="supportedMediaTypes">
                     <list>
                         <value>application/json</value>
-                        <value>text/json</value>
                     </list>
                 </property>
             </bean>
         </mvc:message-converters>
     </mvc:annotation-driven>
 
-    <!-- Scan des contrôleurs -->
-    <context:component-scan base-package="com.cinehub.controller"/>
+    <!-- IMPORTANT: Scanner TOUT le package com.cinehub -->
+    <context:component-scan base-package="com.cinehub">
+        <!-- Scanner uniquement les controllers dans dispatcher-servlet -->
+        <context:include-filter type="annotation" 
+            expression="org.springframework.stereotype.Controller"/>
+        <context:include-filter type="annotation" 
+            expression="org.springframework.web.bind.annotation.RestController"/>
+    </context:component-scan>
 
-    <!-- Gestion des ressources statiques -->
+    <!-- Ressources statiques -->
     <mvc:resources mapping="/resources/**" location="/resources/"/>
-    <mvc:resources mapping="/css/**" location="/css/"/>
-    <mvc:resources mapping="/js/**" location="/js/"/>
 
-    <!-- Configuration CORS (optionnel) -->
+    <!-- CORS -->
     <mvc:cors>
-        <mvc:mapping path="/api/**"
+        <mvc:mapping path="/**"
                      allowed-origins="*"
                      allowed-methods="GET,POST,PUT,DELETE,OPTIONS"
-                     allowed-headers="*"
-                     allow-credentials="false"
-                     max-age="3600"/>
+                     allowed-headers="*"/>
     </mvc:cors>
-
-    <!-- ViewResolver pour JSP (si nécessaire) -->
-    <bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">
-        <property name="prefix" value="/WEB-INF/views/"/>
-        <property name="suffix" value=".jsp"/>
-    </bean>
 
 </beans>

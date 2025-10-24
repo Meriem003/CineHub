@@ -24,11 +24,9 @@ public class DirectorServiceImpl implements DirectorService {
 
     @Override
     public Director createDirector(Director director) {
-        // Vérifier si un réalisateur avec le même nom existe déjà
         if (existsByFullName(director.getFirstName(), director.getLastName())) {
             throw new RuntimeException("Un réalisateur avec le nom " + director.getFirstName() + " " + director.getLastName() + " existe déjà");
         }
-        
         return directorRepository.save(director);
     }
 
@@ -37,7 +35,6 @@ public class DirectorServiceImpl implements DirectorService {
         Director existingDirector = directorRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Réalisateur non trouvé avec l'ID: " + id));
         
-        // Mettre à jour les champs
         existingDirector.setFirstName(director.getFirstName());
         existingDirector.setLastName(director.getLastName());
         existingDirector.setNationality(director.getNationality());
@@ -52,7 +49,6 @@ public class DirectorServiceImpl implements DirectorService {
         Director director = directorRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Réalisateur non trouvé avec l'ID: " + id));
         
-        // Vérifier si le réalisateur a des films
         if (directorHasFilms(id)) {
             throw new RuntimeException("Impossible de supprimer le réalisateur car il a des films associés");
         }
@@ -85,7 +81,10 @@ public class DirectorServiceImpl implements DirectorService {
         return directorRepository.findByFirstNameAndLastName(firstName, lastName);
     }
 
-
+    @Override
+    public List<Film> getDirectorFilmography(Long directorId) {
+        return filmRepository.findByDirectorId(directorId);
+    }
 
     @Override
     public boolean directorHasFilms(Long directorId) {

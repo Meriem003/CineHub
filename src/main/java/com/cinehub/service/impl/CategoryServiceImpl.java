@@ -24,11 +24,9 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     public Category createCategory(Category category) {
-        // Vérifier si une catégorie avec le même nom existe déjà
         if (existsByName(category.getName())) {
             throw new RuntimeException("Une catégorie avec le nom " + category.getName() + " existe déjà");
         }
-        
         return categoryRepository.save(category);
     }
 
@@ -37,13 +35,10 @@ public class CategoryServiceImpl implements CategoryService {
         Category existingCategory = categoryRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Catégorie non trouvée avec l'ID: " + id));
         
-        // Vérifier si le nouveau nom est déjà utilisé par une autre catégorie
-        if (!existingCategory.getName().equals(category.getName()) && 
-            existsByName(category.getName())) {
+        if (!existingCategory.getName().equals(category.getName()) && existsByName(category.getName())) {
             throw new RuntimeException("Une catégorie avec le nom " + category.getName() + " existe déjà");
         }
         
-        // Mettre à jour les champs
         existingCategory.setName(category.getName());
         existingCategory.setDescription(category.getDescription());
         
@@ -55,12 +50,16 @@ public class CategoryServiceImpl implements CategoryService {
         Category category = categoryRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Catégorie non trouvée avec l'ID: " + id));
         
-        // Vérifier si la catégorie a des films
         if (categoryHasFilms(id)) {
             throw new RuntimeException("Impossible de supprimer la catégorie car elle a des films associés");
         }
         
         categoryRepository.delete(category);
+    }
+
+    @Override
+    public Optional<Category> getCategoryById(Long id) {
+        return categoryRepository.findById(id);
     }
 
     @Override
@@ -76,6 +75,11 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     public Optional<Category> getCategoryByName(String name) {
         return categoryRepository.findByName(name);
+    }
+
+    @Override
+    public List<Film> getFilmsByCategory(Long categoryId) {
+        return filmRepository.findByCategoryId(categoryId);
     }
 
     @Override

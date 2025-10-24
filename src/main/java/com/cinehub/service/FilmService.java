@@ -17,7 +17,10 @@ public interface FilmService {
     List<Film> searchFilmsByTitle(String title);
     List<Film> getFilmsByReleaseYear(int releaseYear);
     List<Film> getFilmsByMinRating(double minRating);
-
+    List<Film> getFilmsByDirector(Long directorId);
+    List<Film> getFilmsByCategory(Long categoryId);
+    List<Film> getFilmsByYearAndMinRating(int year, double minRating);
+    
     // Validation et vérifications
     boolean existsByTitleAndYear(String title, int releaseYear);
     boolean filmExists(Long id);
